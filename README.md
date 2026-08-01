@@ -2,7 +2,7 @@
   <img src="./client/public/favicon.svg" alt="DealSniper Logo" width="80" height="80">
   <h1 align="center">DealForge</h1>
   <p align="center">
-    <strong>An Intelligent MERN Stack Fashion Deal Discovery Platform</strong>
+    <strong>Automated Retail Price Intelligence Platform</strong>
   </p>
   <p align="center">
     <a href="#features">Features</a> •
