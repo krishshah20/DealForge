@@ -1,0 +1,33 @@
+# Use the official Playwright image which includes all OS dependencies
+FROM mcr.microsoft.com/playwright:v1.60.0-jammy
+
+WORKDIR /app
+
+# Copy root package.json if needed, but we focus on server
+COPY package.json ./
+
+# Copy server package files
+COPY server/package*.json ./server/
+
+# Set environment variables for Playwright
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+# Install server dependencies
+WORKDIR /app/server
+RUN npm install
+
+# Copy the rest of the server code
+COPY server/ .
+
+# Verify Playwright installation (at least check if executable exists)
+RUN npm run verify-playwright || (echo "Playwright Verification Failed during build" && exit 1)
+
+# Set environment variables
+ENV NODE_ENV=production
+ENV PORT=10000
+
+# Expose port
+EXPOSE 10000
+
+# Start command
+CMD ["node", "server.js"]
