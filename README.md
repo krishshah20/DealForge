@@ -1,6 +1,6 @@
 <div align="center">
   <img src="./client/public/favicon.svg" alt="DealSniper Logo" width="80" height="80">
-  <h1 align="center">DealSniper</h1>
+  <h1 align="center">DealForge</h1>
   <p align="center">
     <strong>An Intelligent MERN Stack Fashion Deal Discovery Platform</strong>
   </p>
@@ -16,7 +16,7 @@
 
 ## 📖 Project Overview
 
-**DealSniper** is a highly optimized, fully automated deal intelligence platform. Designed to outpace manual deal aggregators and Telegram channels, DealSniper continuously monitors thousands of fashion products across 20 premium brands. 
+**DealForge** is a highly optimized, fully automated deal intelligence platform. Designed to outpace manual deal aggregators and Telegram channels, DealSniper continuously monitors thousands of fashion products across 20 premium brands. 
 
 Instead of relying on inflated "MRP Discounts", DealSniper utilizes a proprietary **Deal Intelligence Engine** to calculate a weighted "Deal Score" based on **True Price Drops** (the delta between historical observations) and historical pricing extremes (Lowest Price Ever).
 
