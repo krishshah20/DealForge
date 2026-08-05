@@ -6,29 +6,29 @@ import { getApiUrl } from '../api/config';
 const StatCard = ({ title, value, icon: Icon, trend, color = "blue" }: any) => {
   const colorStyles: any = {
     blue: {
-      bg: "bg-gradient-to-br from-indigo-500/10 via-indigo-500/5 to-transparent text-indigo-600 border-indigo-100",
+      bg: "bg-linear-to-br from-indigo-500/10 via-indigo-500/5 to-transparent text-indigo-600 border-indigo-100",
       glow: "glow-primary",
-      iconBg: "bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/30"
+      iconBg: "bg-indigo-600 bg-linear-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/30"
     },
     red: {
-      bg: "bg-gradient-to-br from-rose-500/10 via-rose-500/5 to-transparent text-rose-600 border-rose-100",
+      bg: "bg-linear-to-br from-rose-500/10 via-rose-500/5 to-transparent text-rose-600 border-rose-100",
       glow: "glow-rose",
-      iconBg: "bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/30"
+      iconBg: "bg-rose-600 bg-linear-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/30"
     },
     green: {
-      bg: "bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent text-emerald-600 border-emerald-100",
+      bg: "bg-linear-to-br from-emerald-500/10 via-emerald-500/5 to-transparent text-emerald-600 border-emerald-100",
       glow: "glow-emerald",
-      iconBg: "bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30"
+      iconBg: "bg-emerald-600 bg-linear-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/30"
     },
     orange: {
-      bg: "bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent text-amber-600 border-amber-100",
+      bg: "bg-linear-to-br from-amber-500/10 via-amber-500/5 to-transparent text-amber-600 border-amber-100",
       glow: "glow-amber",
-      iconBg: "bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/30"
+      iconBg: "bg-amber-600 bg-linear-to-br from-amber-500 to-orange-600 text-white shadow-md shadow-amber-500/30"
     },
     purple: {
-      bg: "bg-gradient-to-br from-violet-500/10 via-violet-500/5 to-transparent text-violet-600 border-violet-100",
+      bg: "bg-linear-to-br from-violet-500/10 via-violet-500/5 to-transparent text-violet-600 border-violet-100",
       glow: "glow-primary",
-      iconBg: "bg-gradient-to-br from-violet-600 to-purple-700 text-white shadow-md shadow-purple-500/30"
+      iconBg: "bg-violet-600 bg-linear-to-br from-violet-600 to-purple-700 text-white shadow-md shadow-purple-500/30"
     }
   };
 
@@ -65,7 +65,7 @@ const ProductRankItem = ({ product, index }: any) => (
     <div className="w-8 font-mono-val font-black text-slate-300 group-hover:text-indigo-600 transition-colors text-base italic">
       #{index + 1}
     </div>
-    <div className="w-13 h-13 bg-slate-100 rounded-xl overflow-hidden flex-shrink-0 shadow-inner group-hover:shadow-md transition-all border border-slate-200/60">
+    <div className="w-14 h-14 bg-slate-100 rounded-xl overflow-hidden shrink-0 shadow-inner group-hover:shadow-md transition-all border border-slate-200/60">
       <img src={product.image || 'https://via.placeholder.com/100'} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
     </div>
     <div className="flex-1 min-w-0">
@@ -75,7 +75,7 @@ const ProductRankItem = ({ product, index }: any) => (
       </p>
     </div>
     <div className="flex flex-col items-end gap-1">
-      <div className="bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-2.5 py-0.5 rounded-full text-[10px] font-black font-mono-val shadow-xs group-hover:shadow-sm">
+      <div className="bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 text-white px-2.5 py-0.5 rounded-full text-[10px] font-black font-mono-val shadow-xs group-hover:shadow-sm">
         {product.dealScore || 0} SCORE
       </div>
       <p className="text-xs font-black text-slate-900 font-mono-val">₹{(product.currentPrice || 0).toLocaleString()}</p>
@@ -137,7 +137,7 @@ const Dashboard = () => {
     <div className="space-y-8 pb-12 animate-in fade-in duration-500">
       
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 bg-slate-900 bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         
         <div className="relative z-10 space-y-2">
@@ -145,7 +145,7 @@ const Dashboard = () => {
             <Sparkles size={12} className="text-amber-400" /> REAL-TIME MONITORING ACTIVE
           </div>
           <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white font-heading">
-            Deal <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-violet-300 to-emerald-400">Intelligence</span>
+            Deal <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-400 via-violet-300 to-emerald-400">Intelligence</span>
           </h1>
           <p className="text-slate-300 font-medium text-sm max-w-xl">
             Proprietary scoring engine tracking <span className="font-bold text-white">{stats?.brandStats?.length || 18} premium fashion brands</span> for price crashes.
@@ -159,7 +159,7 @@ const Dashboard = () => {
             className={`flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-black shadow-xl transition-all duration-300 font-mono-val active:scale-95 ${
               alertStatus === 'success' ? 'bg-emerald-500 text-white glow-emerald' : 
               alertStatus === 'error' ? 'bg-rose-600 text-white glow-rose' : 
-              'bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-indigo-500/30 glow-primary'
+              'bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow-indigo-500/30 glow-primary'
             }`}
           >
             {sendingAlert ? <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent"></div> : 
@@ -192,7 +192,7 @@ const Dashboard = () => {
         <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="bg-gradient-to-br from-indigo-600 to-violet-600 p-2.5 rounded-2xl text-white shadow-md shadow-indigo-500/20">
+              <div className="bg-indigo-600 bg-linear-to-br from-indigo-600 to-violet-600 p-2.5 rounded-2xl text-white shadow-md shadow-indigo-500/20">
                 <Award size={20} />
               </div>
               <div>
@@ -214,7 +214,7 @@ const Dashboard = () => {
         <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 p-2.5 rounded-2xl text-white shadow-md shadow-emerald-500/20">
+              <div className="bg-emerald-500 bg-linear-to-br from-emerald-500 to-teal-600 p-2.5 rounded-2xl text-white shadow-md shadow-emerald-500/20">
                 <TrendingDown size={20} />
               </div>
               <div>
@@ -238,7 +238,7 @@ const Dashboard = () => {
           {/* System Health Box */}
           <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-sm">
              <div className="flex items-center gap-3 mb-6">
-                <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-2.5 rounded-2xl text-white shadow-md">
+                <div className="bg-slate-800 bg-linear-to-br from-slate-800 to-slate-900 p-2.5 rounded-2xl text-white shadow-md">
                   <Activity size={20} />
                 </div>
                 <div>
@@ -295,7 +295,7 @@ const Dashboard = () => {
                    </div>
                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden p-0.5">
                       <div 
-                        className="bg-gradient-to-r from-indigo-500 to-violet-600 h-full rounded-full transition-all duration-500 shadow-xs" 
+                        className="bg-indigo-500 bg-linear-to-r from-indigo-500 to-violet-600 h-full rounded-full transition-all duration-500 shadow-xs" 
                         style={{ width: `${Math.min(100, (c.count / (stats.totalProducts || 1)) * 500)}%` }} 
                       />
                    </div>

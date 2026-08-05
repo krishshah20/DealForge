@@ -106,10 +106,10 @@ const Deals = () => {
   return (
     <div className="w-full space-y-8 animate-in fade-in duration-500">
       {/* Header Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-gradient-to-r from-slate-900 via-amber-950 to-slate-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-slate-900 bg-linear-to-r from-slate-900 via-amber-950 to-slate-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
         <div className="absolute right-0 top-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex items-center gap-5 relative z-10">
-          <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-4 rounded-2xl text-white shadow-lg shadow-amber-500/30 glow-amber shrink-0">
+          <div className="bg-amber-600 bg-linear-to-br from-amber-500 to-orange-600 p-4 rounded-2xl text-white shadow-lg shadow-amber-500/30 glow-amber shrink-0">
             <Flame size={32} />
           </div>
           <div>
@@ -124,7 +124,7 @@ const Deals = () => {
         </div>
         <button 
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="md:hidden flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-6 py-3 rounded-2xl font-black text-xs shadow-lg font-mono-val"
+          className="md:hidden flex items-center justify-center gap-2 bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 text-white px-6 py-3 rounded-2xl font-black text-xs shadow-lg font-mono-val"
         >
           <Filter size={18} /> OPEN FILTERS
         </button>
@@ -215,7 +215,7 @@ const Deals = () => {
                     <button 
                         key={b} 
                         onClick={() => toggleBrand(b)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-bold transition-all ${selectedBrands.includes(b) ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs' : 'bg-slate-100/60 text-slate-600 hover:bg-slate-200/60'}`}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-bold transition-all ${selectedBrands.includes(b) ? 'bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-xs' : 'bg-slate-100/60 text-slate-600 hover:bg-slate-200/60'}`}
                     >
                         <span>{b}</span>
                         {selectedBrands.includes(b) && <Check size={12}/>}
@@ -250,11 +250,11 @@ const Deals = () => {
           </div>
         </aside>
 
-        {/* Results Grid */}
+        {/* Results Content Grid */}
         <main className="flex-1 min-w-0 w-full">
           {loading ? (
             <div className="min-h-[50vh] flex flex-col items-center justify-center">
-              <PremiumLoader message="Hunting for hot deals..." />
+              <PremiumLoader message="Calculating deal scores & algorithm rankings..." />
             </div>
           ) : (
             <div className="space-y-8">
@@ -262,8 +262,8 @@ const Deals = () => {
                 {products.length === 0 ? (
                   <div className="col-span-full flex flex-col items-center justify-center py-32 glass-panel rounded-3xl border-2 border-dashed border-slate-200/80">
                       <Flame size={48} className="text-slate-300 mb-4" />
-                      <p className="text-slate-500 font-black uppercase text-xs tracking-widest font-mono-val">No deals found for selected criteria.</p>
-                      <button onClick={clearFilters} className="mt-4 text-indigo-600 font-bold text-sm underline">Reset filters</button>
+                      <p className="text-slate-500 font-black uppercase text-xs tracking-widest font-mono-val">No hot deals match your current filters.</p>
+                      <button onClick={clearFilters} className="mt-4 text-indigo-600 font-bold text-sm underline">Reset active filters</button>
                   </div>
                 ) : (
                   products.map((product: any) => (
@@ -274,11 +274,11 @@ const Deals = () => {
                       key={product._id} 
                       className="glass-panel glass-panel-hover rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col cursor-pointer h-full group"
                     >
-                      <div className="relative h-64 overflow-hidden bg-slate-100/60">
+                      <div className="relative h-48 sm:h-52 overflow-hidden bg-slate-100/60 shrink-0">
                         <img 
                           src={product.image || 'https://via.placeholder.com/300x400'} 
                           alt={product.name} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
                         />
                         <div className="absolute top-3 left-3 flex flex-col gap-1">
@@ -286,30 +286,30 @@ const Deals = () => {
                             <Award size={12} className="text-indigo-600" /> {product.dealScore} SCORE
                           </div>
                         </div>
-                        <div className="absolute top-3 right-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-[10px] font-black font-mono-val px-3 py-1.5 rounded-xl shadow-md glow-rose">
+                        <div className="absolute top-3 right-3 bg-rose-600 bg-linear-to-r from-rose-500 to-pink-600 text-white text-[10px] font-black font-mono-val px-3 py-1.5 rounded-xl shadow-md glow-rose">
                           {product.discountPercent}% OFF
                         </div>
                       </div>
 
-                      <div className="p-6 flex flex-col flex-1">
+                      <div className="p-5 flex flex-col flex-1 min-h-0">
                         <div className="flex justify-between items-start mb-1.5">
                           <p className="text-[10px] text-indigo-600 font-black uppercase tracking-widest font-heading">{product.brand}</p>
                           <span className="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md font-mono-val">{product.category}</span>
                         </div>
 
-                        <h3 className="text-xs font-bold text-slate-900 line-clamp-2 h-9 mb-4 group-hover:text-indigo-600 transition-colors leading-relaxed font-sans">
+                        <h3 className="text-xs font-bold text-slate-900 line-clamp-2 min-h-[2.25rem] mb-3 group-hover:text-indigo-600 transition-colors leading-snug font-sans">
                           {product.name}
                         </h3>
 
-                        <div className="mt-auto">
-                          <div className="flex items-center gap-2 mb-4 font-mono-val">
-                            <span className="text-2xl font-black text-slate-900 tracking-tight">₹{product.currentPrice?.toLocaleString()}</span>
+                        <div className="mt-auto pt-2">
+                          <div className="flex items-center gap-2 mb-3 font-mono-val">
+                            <span className="text-xl font-black text-slate-900 tracking-tight">₹{product.currentPrice?.toLocaleString()}</span>
                             {product.mrp > product.currentPrice && (
                               <span className="text-[10px] text-slate-400 font-bold line-through">₹{product.mrp?.toLocaleString()}</span>
                             )}
                           </div>
                           
-                          <div className="flex items-center justify-center gap-2 w-full py-3.5 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-[11px] font-black rounded-2xl uppercase transition-all duration-300 shadow-md font-mono-val">
+                          <div className="flex items-center justify-center gap-2 w-full py-3 bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-[11px] font-black rounded-2xl uppercase transition-all duration-300 shadow-md font-mono-val">
                             Buy on Store <ExternalLink size={14} />
                           </div>
                         </div>
@@ -325,7 +325,7 @@ const Deals = () => {
                   <button 
                     onClick={loadMore}
                     disabled={loadingMore}
-                    className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-10 py-4 rounded-2xl font-black text-xs tracking-widest font-mono-val shadow-xl shadow-indigo-500/25 glow-primary transition-all disabled:opacity-50"
+                    className="bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-10 py-4 rounded-2xl font-black text-xs tracking-widest font-mono-val shadow-xl shadow-indigo-500/25 glow-primary transition-all disabled:opacity-50"
                   >
                     {loadingMore ? 'LOADING...' : 'LOAD MORE DEALS'}
                   </button>

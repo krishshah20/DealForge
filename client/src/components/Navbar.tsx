@@ -25,7 +25,7 @@ const Navbar = () => {
           <div className="flex items-center">
             <Link to="/" className="flex-shrink-0 flex items-center gap-3 group">
               <div className="relative">
-                <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-800 text-white rounded-xl flex items-center justify-center font-black text-base tracking-tighter shadow-md shadow-indigo-500/30 group-hover:scale-105 group-hover:shadow-indigo-500/50 transition-all duration-300">
+                <div className="w-10 h-10 bg-indigo-600 bg-linear-to-br from-indigo-600 via-violet-600 to-indigo-800 text-white rounded-xl flex items-center justify-center font-black text-base tracking-tighter shadow-md shadow-indigo-500/30 group-hover:scale-105 group-hover:shadow-indigo-500/50 transition-all duration-300">
                   DS
                 </div>
                 <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-white animate-pulse" />
@@ -56,7 +56,7 @@ const Navbar = () => {
                   to={link.path}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all duration-200 ${
                     active
-                      ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 font-extrabold scale-[1.02]'
+                      ? 'bg-indigo-600 bg-linear-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 font-extrabold scale-[1.02]'
                       : 'text-slate-600 hover:text-indigo-600 hover:bg-white/80'
                   }`}
                 >
