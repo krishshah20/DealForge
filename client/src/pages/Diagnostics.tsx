@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios from 'axios';
 import { Shield, Database, Cpu, Activity, AlertTriangle, Lock, Key, ChevronRight } from 'lucide-react';
 import PremiumLoader from '../components/PremiumLoader';
+import { getApiUrl } from '../api/config';
 
 const Diagnostics = () => {
   const [isVerified, setIsVerified] = useState(false);
@@ -28,8 +29,8 @@ const Diagnostics = () => {
     setLoading(true);
     try {
       const [healthRes, diagRes] = await Promise.all([
-        axios.get(`${import.meta.env.VITE_API_URL}/api/system/health`),
-        axios.get(`${import.meta.env.VITE_API_URL}/api/system/diagnostics`)
+        axios.get(getApiUrl('/api/system/health')),
+        axios.get(getApiUrl('/api/system/diagnostics'))
       ]);
       setHealth(healthRes.data.data);
       setDiag(diagRes.data);

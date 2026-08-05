@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Bell, TrendingDown, Award, Globe, BarChart3, Clock, Activity, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 
+import { getApiUrl } from '../api/config';
+
 const StatCard = ({ title, value, icon: Icon, trend, color = "blue" }: any) => {
   const colors: any = {
     blue: "bg-blue-50 text-blue-600",
@@ -35,7 +37,7 @@ const ProductRankItem = ({ product, index }: any) => (
       #{index + 1}
     </div>
     <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 shadow-inner group-hover:shadow-sm transition-shadow">
-      <img src={product.image} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+      <img src={product.image || 'https://via.placeholder.com/100'} alt="" className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
     </div>
     <div className="flex-1 min-w-0">
       <h4 className="text-sm font-bold text-gray-900 truncate group-hover:text-primary transition-colors">{product.name}</h4>
@@ -43,9 +45,9 @@ const ProductRankItem = ({ product, index }: any) => (
     </div>
     <div className="flex flex-col items-end">
       <div className="bg-primary text-white px-2 py-0.5 rounded-full text-[10px] font-black shadow-sm group-hover:shadow-md transition-shadow">
-        {product.dealScore} SCORE
+        {product.dealScore || 0} SCORE
       </div>
-      <p className="text-xs font-bold text-gray-900 mt-1">₹{product.currentPrice}</p>
+      <p className="text-xs font-bold text-gray-900 mt-1">₹{(product.currentPrice || 0).toLocaleString()}</p>
     </div>
   </a>
 );
@@ -60,8 +62,8 @@ const Dashboard = () => {
   const fetchData = async () => {
     try {
       const [statsRes, healthRes] = await Promise.all([
-        axios.get(`${import.meta.env.VITE_API_URL}/api/products/analytics`),
-        axios.get(`${import.meta.env.VITE_API_URL}/api/system/health`)
+        axios.get(getApiUrl('/api/products/analytics')),
+        axios.get(getApiUrl('/api/system/health'))
       ]);
       setStats(statsRes.data);
       setHealth(healthRes.data.data);
@@ -80,7 +82,7 @@ const Dashboard = () => {
     setSendingAlert(true);
     setAlertStatus(null);
     try {
-      await axios.post(`${import.meta.env.VITE_API_URL}/api/system/test-alert`);
+      await axios.post(getApiUrl('/api/system/test-alert'));
       setAlertStatus('success');
       setTimeout(() => setAlertStatus(null), 3000);
     } catch (error) {

@@ -3,6 +3,8 @@ import axios from 'axios';
 import { Search, ExternalLink, Award, Filter, X, Check, RotateCcw, Tag, IndianRupee, Layers } from 'lucide-react';
 import PremiumLoader from '../components/PremiumLoader';
 
+import { getApiUrl } from '../api/config';
+
 const Explorer = () => {
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,6 +38,7 @@ const Explorer = () => {
       params.append('page', pageToFetch.toString());
       params.append('limit', '24');
 
+      params.append('showAll', 'true');
       if (keyword && keyword.trim() !== '') params.append('keyword', keyword.trim());
       if (selectedBrands.length > 0) params.append('brand', selectedBrands.join(','));
       if (selectedCategories.length > 0) params.append('category', selectedCategories.join(','));
@@ -49,7 +52,7 @@ const Explorer = () => {
       if (minDiscount && minDiscount !== '0' && minDiscount !== '') params.append('minDiscount', minDiscount);
       if (minScore && minScore !== '0' && minScore !== '') params.append('dealScoreMin', minScore);
 
-      const apiUrl = `${import.meta.env.VITE_API_URL}/api/products?${params.toString()}`;
+      const apiUrl = getApiUrl(`/api/products?${params.toString()}`);
       console.log(`[DEBUG] Fetching Explorer: ${apiUrl}`);
       
       const { data } = await axios.get(apiUrl);
@@ -141,7 +144,13 @@ const Explorer = () => {
       <div className="flex flex-col md:flex-row gap-8 items-start w-full">
         
         {/* Sidebar Filters */}
-        <aside className={`w-full md:w-80 shrink-0 space-y-6 md:sticky md:top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar ${isSidebarOpen ? 'fixed inset-0 z-[60] bg-white p-6' : 'hidden md:block'}`}>
+        <aside 
+          className={`${
+            isSidebarOpen 
+              ? 'fixed inset-0 z-[60] bg-white p-6 overflow-y-auto' 
+              : 'hidden md:block md:w-[280px] md:min-w-[280px] shrink-0 md:sticky md:top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar bg-white p-5 rounded-3xl border border-gray-100 shadow-sm'
+          }`}
+        >
           <div className="flex items-center justify-between mb-4 pb-4 border-b border-gray-100">
              <h3 className="font-black text-gray-900 flex items-center gap-2 tracking-tighter uppercase text-sm"><Filter size={18} className="text-primary"/> Precision Control</h3>
              {isSidebarOpen && (
