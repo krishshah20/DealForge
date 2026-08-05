@@ -119,24 +119,27 @@ const PriceDrops = () => {
   };
 
   return (
-    <div className="w-full space-y-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <div className="bg-red-600 p-3 rounded-2xl text-white shadow-lg shadow-red-100 shrink-0">
+    <div className="w-full space-y-8 animate-in fade-in duration-500">
+      {/* Header Banner */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-gradient-to-r from-slate-900 via-rose-950 to-slate-900 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="flex items-center gap-5 relative z-10">
+          <div className="bg-gradient-to-br from-rose-500 to-pink-600 p-4 rounded-2xl text-white shadow-lg shadow-rose-500/30 glow-rose shrink-0">
             <ArrowDown size={32} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-3xl font-black text-gray-900 tracking-tight italic">PRICE DROPS</h1>
-              <span className="bg-red-100 text-red-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter">LIVE INTEL</span>
+            <div className="flex items-center gap-3">
+              <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white font-heading uppercase">Price Drops</h1>
+              <span className="bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider font-mono-val">
+                LIVE INTEL
+              </span>
             </div>
-            <p className="text-gray-500 font-medium">Real-time monitoring of genuine price crashes.</p>
+            <p className="text-slate-300 font-medium text-sm mt-1">Real-time monitoring of genuine price crashes across top brands.</p>
           </div>
         </div>
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="md:hidden flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-sm shadow-lg"
+          className="md:hidden flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-6 py-3 rounded-2xl font-black text-xs shadow-lg font-mono-val"
         >
           <Filter size={18} /> OPEN FILTERS
         </button>
@@ -149,15 +152,15 @@ const PriceDrops = () => {
         <aside
           className={`${isSidebarOpen
             ? 'fixed inset-0 z-[60] bg-white p-6 overflow-y-auto'
-            : 'hidden md:block md:w-[280px] md:min-w-[280px] shrink-0 md:sticky md:top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar bg-white p-5 rounded-3xl border border-gray-100 shadow-sm'
+            : 'hidden md:block md:w-[300px] md:min-w-[300px] shrink-0 md:sticky md:top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar glass-panel p-6 rounded-3xl border border-slate-200/80 shadow-sm'
             }`}
         >
-          <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
-            <h3 className="font-black text-gray-900 flex items-center gap-2 tracking-tighter uppercase text-xs">
-              <Filter size={16} className="text-primary" /> DROP FILTERS
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-200/80">
+            <h3 className="font-black text-slate-900 flex items-center gap-2 tracking-widest uppercase text-xs font-heading">
+              <Filter size={16} className="text-indigo-600" /> Drop Filters
             </h3>
             {isSidebarOpen && (
-              <button onClick={() => setIsSidebarOpen(false)} className="p-2 bg-gray-100 rounded-full">
+              <button onClick={() => setIsSidebarOpen(false)} className="p-2 bg-slate-100 rounded-full text-slate-600">
                 <X size={18} />
               </button>
             )}
@@ -166,15 +169,15 @@ const PriceDrops = () => {
           <div className="space-y-6">
             {/* Min Drop % Selector */}
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block">Min Drop %</label>
-              <div className="grid grid-cols-4 gap-1">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block font-heading">Min Drop %</label>
+              <div className="grid grid-cols-4 gap-1.5 font-mono-val">
                 {['5', '10', '20', '30'].map(d => (
                   <button
                     key={d}
                     onClick={() => setMinDropPercent(minDropPercent === d ? '' : d)}
-                    className={`py-2 rounded-xl text-[10px] font-black border transition-all ${minDropPercent === d
-                      ? 'bg-red-600 border-red-600 text-white shadow-md'
-                      : 'bg-gray-50 border-transparent text-gray-600 hover:bg-gray-100'
+                    className={`py-2 rounded-xl text-xs font-black border transition-all ${minDropPercent === d
+                      ? 'bg-gradient-to-r from-rose-500 to-pink-600 border-rose-500 text-white shadow-md glow-rose'
+                      : 'bg-slate-100/80 border-slate-200/60 text-slate-600 hover:bg-slate-200/60'
                       }`}
                   >
                     {d}%+
@@ -185,28 +188,28 @@ const PriceDrops = () => {
 
             {/* Budget Range */}
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block">Max Price: ₹{priceMax || '∞'}</label>
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block font-heading">Max Price: ₹{priceMax || '∞'}</label>
               <input
                 type="range"
                 min="0"
                 max="10000"
                 step="250"
-                className="w-full accent-primary cursor-pointer"
+                className="w-full accent-indigo-600 cursor-pointer"
                 value={priceMax || '10000'}
                 onChange={(e) => setPriceMax(e.target.value === '10000' ? '' : e.target.value)}
               />
-              <div className="grid grid-cols-2 gap-2 mt-2">
+              <div className="grid grid-cols-2 gap-2 mt-2 font-mono-val">
                 <input
                   type="number"
                   placeholder="Min ₹"
-                  className="w-full px-3 py-2 bg-gray-50 border-none rounded-xl text-xs font-black"
+                  className="w-full px-3 py-2 bg-slate-100/80 border border-slate-200/60 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600"
                   value={priceMin}
                   onChange={(e) => setPriceMin(e.target.value)}
                 />
                 <input
                   type="number"
                   placeholder="Max ₹"
-                  className="w-full px-3 py-2 bg-gray-50 border-none rounded-xl text-xs font-black"
+                  className="w-full px-3 py-2 bg-slate-100/80 border border-slate-200/60 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600"
                   value={priceMax}
                   onChange={(e) => setPriceMax(e.target.value)}
                 />
@@ -215,9 +218,9 @@ const PriceDrops = () => {
 
             {/* Gender */}
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block">Gender</label>
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block font-heading">Gender</label>
               <select
-                className="w-full px-3 py-2.5 bg-gray-50 border-none rounded-xl text-xs font-black cursor-pointer"
+                className="w-full px-3 py-2.5 bg-slate-100/80 border border-slate-200/60 rounded-xl text-xs font-bold cursor-pointer text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600"
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
               >
@@ -228,13 +231,13 @@ const PriceDrops = () => {
 
             {/* Brands */}
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block">Brands ({selectedBrands.length})</label>
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block font-heading">Brands ({selectedBrands.length})</label>
               <div className="max-h-48 overflow-y-auto pr-1 space-y-1 custom-scrollbar">
                 {brandsList.map(b => (
                   <button
                     key={b}
                     onClick={() => toggleBrand(b)}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-bold transition-all ${selectedBrands.includes(b) ? 'bg-primary text-white shadow-sm' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-bold transition-all ${selectedBrands.includes(b) ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs' : 'bg-slate-100/60 text-slate-600 hover:bg-slate-200/60'}`}
                   >
                     <span>{b}</span>
                     {selectedBrands.includes(b) && <Check size={12} />}
@@ -245,13 +248,13 @@ const PriceDrops = () => {
 
             {/* Categories */}
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block">Categories ({selectedCategories.length})</label>
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block font-heading">Categories ({selectedCategories.length})</label>
               <div className="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
                 {categoriesList.map(c => (
                   <button
                     key={c}
                     onClick={() => toggleCategory(c)}
-                    className={`px-2 py-2 rounded-xl text-[10px] font-bold text-center border transition-all ${selectedCategories.includes(c) ? 'bg-gray-900 border-gray-900 text-white' : 'bg-white border-gray-100 text-gray-500 hover:border-gray-300'}`}
+                    className={`px-2 py-2 rounded-xl text-[10px] font-bold text-center border transition-all ${selectedCategories.includes(c) ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200/80 text-slate-500 hover:border-slate-300'}`}
                   >
                     {c}
                   </button>
@@ -262,7 +265,7 @@ const PriceDrops = () => {
             {/* Reset */}
             <button
               onClick={clearFilters}
-              className="w-full py-3 bg-gray-900 text-white font-black rounded-2xl text-xs tracking-widest hover:bg-black transition-all flex items-center justify-center gap-2 shadow-lg"
+              className="w-full py-3.5 bg-slate-900 hover:bg-black text-white font-black rounded-2xl text-xs tracking-widest transition-all flex items-center justify-center gap-2 shadow-lg font-mono-val"
             >
               <RotateCcw size={14} /> RESET FILTERS
             </button>
@@ -279,10 +282,10 @@ const PriceDrops = () => {
             <div className="space-y-8">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {products.length === 0 ? (
-                  <div className="col-span-full flex flex-col items-center justify-center py-32 bg-white rounded-3xl border-2 border-dashed border-gray-100">
-                    <ArrowDown size={48} className="text-gray-200 mb-4" />
-                    <p className="text-gray-500 font-black uppercase text-xs tracking-widest">No matching price drops found.</p>
-                    <button onClick={clearFilters} className="mt-4 text-primary font-bold text-sm underline">Reset active filters</button>
+                  <div className="col-span-full flex flex-col items-center justify-center py-32 glass-panel rounded-3xl border-2 border-dashed border-slate-200/80">
+                    <ArrowDown size={48} className="text-slate-300 mb-4" />
+                    <p className="text-slate-500 font-black uppercase text-xs tracking-widest font-mono-val">No matching price drops found.</p>
+                    <button onClick={clearFilters} className="mt-4 text-indigo-600 font-bold text-sm underline">Reset active filters</button>
                   </div>
                 ) : (
                   products.map((product: any) => (
@@ -291,44 +294,47 @@ const PriceDrops = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       key={product._id}
-                      className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group flex flex-col cursor-pointer h-full"
+                      className="glass-panel glass-panel-hover rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col cursor-pointer h-full group"
                     >
-                      <div className="relative h-64 overflow-hidden bg-gray-50">
+                      <div className="relative h-64 overflow-hidden bg-slate-100/60">
                         <img
                           src={product.image || 'https://via.placeholder.com/300x400'}
                           alt={product.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
                         />
-                        <div className="absolute top-3 right-3 bg-red-600 text-white text-[10px] font-black px-2.5 py-1.5 rounded-lg shadow-lg flex items-center gap-1">
+                        <div className="absolute top-3 right-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-[10px] font-black font-mono-val px-3 py-1.5 rounded-xl shadow-md glow-rose flex items-center gap-1">
                           <TrendingDown size={14} />
                           {product.dropPercentage > 0 ? `${product.dropPercentage}% DROP` : `${product.discountPercent}% OFF`}
                         </div>
                       </div>
-                      <div className="p-5 flex flex-col flex-1">
-                        <div className="flex justify-between items-start mb-1">
-                          <p className="text-[10px] text-primary font-black uppercase tracking-widest">{product.brand}</p>
-                          <span className="text-[9px] font-bold text-gray-400 bg-gray-50 px-2 py-0.5 rounded">{product.category}</span>
+
+                      <div className="p-6 flex flex-col flex-1">
+                        <div className="flex justify-between items-start mb-1.5">
+                          <p className="text-[10px] text-indigo-600 font-black uppercase tracking-widest font-heading">{product.brand}</p>
+                          <span className="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md font-mono-val">{product.category}</span>
                         </div>
-                        <h3 className="text-xs font-bold text-gray-900 line-clamp-2 h-9 mb-4 group-hover:text-primary transition-colors leading-tight">
+                        
+                        <h3 className="text-xs font-bold text-slate-900 line-clamp-2 h-9 mb-4 group-hover:text-indigo-600 transition-colors leading-relaxed font-sans">
                           {product.name}
                         </h3>
+
                         <div className="mt-auto">
-                          <div className="flex flex-col mb-4">
+                          <div className="flex flex-col mb-4 font-mono-val">
                             <div className="flex items-center gap-2">
-                              <span className="text-xl font-black text-gray-900 tracking-tight">₹{product.currentPrice?.toLocaleString()}</span>
+                              <span className="text-2xl font-black text-slate-900 tracking-tight">₹{product.currentPrice?.toLocaleString()}</span>
                               {product.lastPrice && product.lastPrice > product.currentPrice && (
-                                <span className="text-[10px] text-gray-400 font-bold line-through">₹{product.lastPrice?.toLocaleString()}</span>
+                                <span className="text-[10px] text-slate-400 font-bold line-through">₹{product.lastPrice?.toLocaleString()}</span>
                               )}
                             </div>
                             {product.mrp > product.currentPrice && (
-                              <p className="text-[9px] text-gray-400 mt-0.5 uppercase font-bold">
+                              <p className="text-[9px] text-slate-400 mt-0.5 uppercase font-bold">
                                 MRP: ₹{product.mrp?.toLocaleString()} ({product.discountPercent}% OFF)
                               </p>
                             )}
                           </div>
 
-                          <div className="flex items-center justify-center gap-2 w-full py-3 bg-gray-900 group-hover:bg-primary text-white text-[11px] font-black rounded-xl uppercase transition-colors shadow-md">
+                          <div className="flex items-center justify-center gap-2 w-full py-3.5 bg-slate-900 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-violet-600 text-white text-[11px] font-black rounded-2xl uppercase transition-all duration-300 shadow-md font-mono-val">
                             Secure at Low <ExternalLink size={14} />
                           </div>
                         </div>
@@ -344,7 +350,7 @@ const PriceDrops = () => {
                   <button
                     onClick={loadMore}
                     disabled={loadingMore}
-                    className="bg-primary text-white px-10 py-4 rounded-2xl font-black text-sm shadow-xl hover:bg-blue-600 transition-all disabled:opacity-50"
+                    className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-10 py-4 rounded-2xl font-black text-xs tracking-widest font-mono-val shadow-xl shadow-indigo-500/25 glow-primary transition-all disabled:opacity-50"
                   >
                     {loadingMore ? 'LOADING...' : 'LOAD MORE DROPS'}
                   </button>

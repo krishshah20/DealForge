@@ -135,12 +135,13 @@ const Explorer = () => {
         </div>
         <button 
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="md:hidden flex items-center justify-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-sm shadow-lg shadow-blue-100"
+          className="md:hidden flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-6 py-3 rounded-2xl font-black text-xs shadow-lg font-mono-val"
         >
-          <Filter size={18} /> OPEN FILTERS
+          <Filter size={18} /> OPEN CONTROLS
         </button>
       </div>
 
+      {/* Main Container with Sidebar */}
       <div className="flex flex-col md:flex-row gap-8 items-start w-full">
         
         {/* Sidebar Filters */}
@@ -148,66 +149,69 @@ const Explorer = () => {
           className={`${
             isSidebarOpen 
               ? 'fixed inset-0 z-[60] bg-white p-6 overflow-y-auto' 
-              : 'hidden md:block md:w-[280px] md:min-w-[280px] shrink-0 md:sticky md:top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar bg-white p-5 rounded-3xl border border-gray-100 shadow-sm'
+              : 'hidden md:block md:w-[300px] md:min-w-[300px] shrink-0 md:sticky md:top-24 max-h-[calc(100vh-120px)] overflow-y-auto pr-2 custom-scrollbar glass-panel p-6 rounded-3xl border border-slate-200/80 shadow-sm'
           }`}
         >
-          <div className="flex items-center justify-between mb-4 pb-4 border-b border-gray-100">
-             <h3 className="font-black text-gray-900 flex items-center gap-2 tracking-tighter uppercase text-sm"><Filter size={18} className="text-primary"/> Precision Control</h3>
+          <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-200/80">
+             <h3 className="font-black text-slate-900 flex items-center gap-2 tracking-widest uppercase text-xs font-heading">
+               <Filter size={16} className="text-indigo-600"/> Precision Controls
+             </h3>
              {isSidebarOpen && (
-                <button onClick={() => setIsSidebarOpen(false)} className="p-2 bg-gray-100 rounded-full hover:bg-gray-200 transition-colors">
-                    <X size={20}/>
+                <button onClick={() => setIsSidebarOpen(false)} className="p-2 bg-slate-100 rounded-full text-slate-600">
+                    <X size={18}/>
                 </button>
              )}
           </div>
 
-          <div className="space-y-8 pb-10">
-            <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+          <div className="space-y-6 pb-6">
+            <div className="relative flex items-center">
+                <Search className="absolute left-4 text-slate-400 pointer-events-none z-10" size={16} />
                 <input 
                   type="text" 
                   placeholder="Keyword Search..." 
-                  className="w-full pl-11 pr-4 py-4 bg-gray-50 border-none rounded-2xl focus:ring-2 focus:ring-primary text-sm font-bold shadow-inner transition-all placeholder:text-gray-300"
+                  style={{ paddingLeft: '2.75rem' }}
+                  className="w-full pr-4 py-3.5 bg-slate-100/80 border border-slate-200/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-600 text-xs font-bold text-slate-900 transition-all font-mono-val"
                   value={keyword}
                   onChange={(e) => setKeyword(e.target.value)}
                 />
             </div>
 
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-1 gap-2 font-mono-val">
                 <button 
                     onClick={() => setLowestPriceOnly(!lowestPriceOnly)}
-                    className={`flex items-center gap-3 p-4 rounded-2xl border transition-all text-left group ${lowestPriceOnly ? 'bg-green-50 border-green-200 text-green-700 shadow-sm' : 'bg-gray-50 border-transparent text-gray-500 hover:bg-gray-100'}`}
+                    className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all text-left group ${lowestPriceOnly ? 'bg-emerald-50 border-emerald-200 text-emerald-700 shadow-xs' : 'bg-slate-100/60 border-transparent text-slate-600 hover:bg-slate-200/60'}`}
                 >
-                    <IndianRupee size={18} className={lowestPriceOnly ? 'text-green-600' : 'text-gray-400 group-hover:scale-110 transition-transform'} />
-                    <span className="text-[10px] font-black uppercase tracking-widest leading-none">Record Lows Only</span>
+                    <IndianRupee size={16} className={lowestPriceOnly ? 'text-emerald-600' : 'text-slate-400 group-hover:scale-110 transition-transform'} />
+                    <span className="text-[10px] font-black uppercase tracking-wider">Record Lows Only</span>
                 </button>
                 <button 
                     onClick={() => setNewTodayOnly(!newTodayOnly)}
-                    className={`flex items-center gap-3 p-4 rounded-2xl border transition-all text-left group ${newTodayOnly ? 'bg-blue-50 border-blue-200 text-blue-700 shadow-sm' : 'bg-gray-50 border-transparent text-gray-500 hover:bg-gray-100'}`}
+                    className={`flex items-center gap-3 p-3.5 rounded-2xl border transition-all text-left group ${newTodayOnly ? 'bg-indigo-50 border-indigo-200 text-indigo-700 shadow-xs' : 'bg-slate-100/60 border-transparent text-slate-600 hover:bg-slate-200/60'}`}
                 >
-                    <Tag size={18} className={newTodayOnly ? 'text-blue-600' : 'text-gray-400 group-hover:scale-110 transition-transform'} />
-                    <span className="text-[10px] font-black uppercase tracking-widest leading-none">Discovery Today</span>
+                    <Tag size={16} className={newTodayOnly ? 'text-indigo-600' : 'text-slate-400 group-hover:scale-110 transition-transform'} />
+                    <span className="text-[10px] font-black uppercase tracking-wider">Discovered Today</span>
                 </button>
             </div>
 
-            <div className="space-y-4">
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2"><IndianRupee size={12}/> Budget Bracket</label>
-                <div className="grid grid-cols-2 gap-3">
-                    <div className="space-y-1.5">
-                        <span className="text-[9px] font-black text-gray-300 px-1 uppercase tracking-tighter">Min ₹</span>
+            <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 font-heading"><IndianRupee size={12}/> Budget Bracket</label>
+                <div className="grid grid-cols-2 gap-2 font-mono-val">
+                    <div className="space-y-1">
+                        <span className="text-[9px] font-bold text-slate-400 uppercase">Min ₹</span>
                         <input 
                             type="number" 
                             placeholder="0" 
-                            className="w-full px-4 py-3 bg-gray-50 border-none rounded-xl text-xs font-black shadow-inner focus:ring-1 focus:ring-primary"
+                            className="w-full px-3 py-2 bg-slate-100/80 border border-slate-200/60 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600"
                             value={priceMin}
                             onChange={(e) => setPriceMin(e.target.value)}
                         />
                     </div>
-                    <div className="space-y-1.5">
-                        <span className="text-[9px] font-black text-gray-300 px-1 uppercase tracking-tighter">Max ₹</span>
+                    <div className="space-y-1">
+                        <span className="text-[9px] font-bold text-slate-400 uppercase">Max ₹</span>
                         <input 
                             type="number" 
                             placeholder="Max" 
-                            className="w-full px-4 py-3 bg-gray-50 border-none rounded-xl text-xs font-black shadow-inner focus:ring-1 focus:ring-primary"
+                            className="w-full px-3 py-2 bg-slate-100/80 border border-slate-200/60 rounded-xl text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-600"
                             value={priceMax}
                             onChange={(e) => setPriceMax(e.target.value)}
                         />
@@ -215,34 +219,29 @@ const Explorer = () => {
                 </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center gap-2"><Layers size={12}/> Order Strategy</label>
-              <div className="relative group">
-                <select 
-                    className="w-full px-4 py-4 bg-white border border-gray-100 rounded-2xl shadow-sm focus:ring-2 focus:ring-primary text-xs font-black appearance-none cursor-pointer group-hover:border-primary/20 transition-colors"
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                >
-                    <option value="dealScore_desc">Best Intel First</option>
-                    <option value="discount_desc">Price Drop %</option>
-                    <option value="price_asc">Price: Low to High</option>
-                    <option value="price_desc">Price: High to Low</option>
-                    <option value="newest">Latest Found</option>
-                </select>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400 group-hover:text-primary transition-colors">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                </div>
-              </div>
+            <div className="space-y-2">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2 font-heading"><Layers size={12}/> Sort Order</label>
+              <select 
+                  className="w-full px-3 py-3 bg-slate-100/80 border border-slate-200/60 rounded-xl text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 cursor-pointer font-mono-val"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+              >
+                  <option value="dealScore_desc">Highest Intel Score</option>
+                  <option value="discount_desc">Biggest Price Drop %</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                  <option value="newest">Latest Discovered</option>
+              </select>
             </div>
 
-            <div className="space-y-3">
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Min Price Drop</label>
-                <div className="flex flex-wrap gap-2">
+            <div className="space-y-2">
+                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest font-heading">Min Discount %</label>
+                <div className="flex flex-wrap gap-1.5 font-mono-val">
                     {[30, 50, 70, 80].map(d => (
                         <button 
                             key={d}
                             onClick={() => setMinDiscount(minDiscount === String(d) ? '' : String(d))}
-                            className={`flex-1 min-w-[60px] py-3 rounded-xl text-[10px] font-black transition-all border ${minDiscount === String(d) ? 'bg-red-600 border-red-600 text-white shadow-lg shadow-red-100' : 'bg-white border-gray-100 text-gray-500 hover:border-gray-300 hover:scale-105 active:scale-95'}`}
+                            className={`flex-1 py-2 rounded-xl text-xs font-black transition-all border ${minDiscount === String(d) ? 'bg-gradient-to-r from-rose-500 to-pink-600 border-rose-500 text-white shadow-md glow-rose' : 'bg-slate-100/80 border-slate-200/60 text-slate-600 hover:bg-slate-200/60'}`}
                         >
                             {d}%+
                         </button>
@@ -250,33 +249,33 @@ const Explorer = () => {
                 </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest flex items-center justify-between">
-                <span>Premium Brands</span>
-                <span className="bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded text-[8px]">{selectedBrands.length}</span>
+            <div className="space-y-2">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center justify-between font-heading">
+                <span>Brands</span>
+                <span className="bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded text-[9px] font-mono-val">{selectedBrands.length}</span>
               </label>
-              <div className="max-h-64 overflow-y-auto pr-2 space-y-1.5 custom-scrollbar scroll-smooth">
+              <div className="max-h-52 overflow-y-auto pr-1 space-y-1 custom-scrollbar">
                  {brandsList.sort().map(b => (
                     <button 
                         key={b} 
                         onClick={() => toggleBrand(b)}
-                        className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-[11px] font-bold transition-all ${selectedBrands.includes(b) ? 'bg-primary text-white shadow-md shadow-blue-100' : 'bg-gray-50 text-gray-600 hover:bg-gray-100 active:scale-[0.98]'}`}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-[11px] font-bold transition-all ${selectedBrands.includes(b) ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs' : 'bg-slate-100/60 text-slate-600 hover:bg-slate-200/60'}`}
                     >
-                        {b}
+                        <span>{b}</span>
                         {selectedBrands.includes(b) && <Check size={12}/>}
                     </button>
                  ))}
               </div>
             </div>
 
-            <div className="space-y-3">
-              <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Store Sections</label>
-              <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-2">
+              <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest font-heading">Categories ({selectedCategories.length})</label>
+              <div className="grid grid-cols-2 gap-1.5 max-h-48 overflow-y-auto pr-1 custom-scrollbar">
                  {categoriesList.map(c => (
                     <button 
                         key={c} 
                         onClick={() => toggleCategory(c)}
-                        className={`px-2 py-3.5 rounded-xl text-[10px] font-black text-center border transition-all ${selectedCategories.includes(c) ? 'bg-gray-900 border-gray-900 text-white shadow-md' : 'bg-white border-gray-100 text-gray-500 hover:border-gray-300 active:scale-95'}`}
+                        className={`px-2 py-2 rounded-xl text-[10px] font-bold text-center border transition-all ${selectedCategories.includes(c) ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200/80 text-slate-500 hover:border-slate-300'}`}
                     >
                         {c}
                     </button>
@@ -284,28 +283,11 @@ const Explorer = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest text-center block leading-none">Gender</label>
-                    <select className="w-full px-2 py-4 bg-gray-50 border-none rounded-2xl text-[10px] font-black text-center cursor-pointer shadow-inner appearance-none focus:ring-2 focus:ring-primary" value={gender} onChange={(e) => setGender(e.target.value)}>
-                        <option value="">Any</option>
-                        {['Men', 'Women', 'Unisex', 'Boys', 'Girls'].map(g => <option key={g} value={g}>{g}</option>)}
-                    </select>
-                </div>
-                <div className="space-y-2">
-                    <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest text-center block leading-none">Age Group</label>
-                    <select className="w-full px-2 py-4 bg-gray-50 border-none rounded-2xl text-[10px] font-black text-center cursor-pointer shadow-inner appearance-none focus:ring-2 focus:ring-primary" value={ageGroup} onChange={(e) => setAgeGroup(e.target.value)}>
-                        <option value="">Any</option>
-                        {['Adult', 'Kids'].map(a => <option key={a} value={a}>{a}</option>)}
-                    </select>
-                </div>
-            </div>
-
             <button 
                onClick={clearFilters}
-               className="w-full py-5 bg-gray-900 text-white font-black rounded-3xl text-xs tracking-[0.2em] hover:bg-black transition-all flex items-center justify-center gap-2 shadow-2xl hover:scale-[1.02] active:scale-95 group border-2 border-gray-800"
+               className="w-full py-3.5 bg-slate-900 hover:bg-black text-white font-black rounded-2xl text-xs tracking-widest transition-all flex items-center justify-center gap-2 shadow-lg font-mono-val"
             >
-              <RotateCcw size={14} className="group-hover:rotate-180 transition-transform duration-500" /> RESET FILTERS
+              <RotateCcw size={14} /> RESET FILTERS
             </button>
           </div>
         </aside>
@@ -314,62 +296,58 @@ const Explorer = () => {
         <div className="flex-1 min-w-0 w-full">
           {loading ? (
             <div className="min-h-[60vh] flex flex-col items-center justify-center">
-                <PremiumLoader message="Syncing with elite inventory..." />
+                <PremiumLoader message="Syncing catalog inventory..." />
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
               {products.length === 0 ? (
-                <div className="col-span-full flex flex-col items-center justify-center py-48 bg-white rounded-[3rem] border-2 border-dashed border-gray-100 shadow-inner">
-                    <div className="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mb-8 animate-pulse">
-                        <Search size={40} className="text-gray-200" />
-                    </div>
-                    <p className="text-gray-500 font-black uppercase text-xs tracking-[0.3em]">Zero results in target</p>
-                    <button onClick={clearFilters} className="mt-8 bg-primary/10 text-primary px-8 py-3 rounded-full font-black text-sm tracking-tighter hover:bg-primary hover:text-white transition-all active:scale-95">WIPE ALL FILTERS</button>
+                <div className="col-span-full flex flex-col items-center justify-center py-36 glass-panel rounded-3xl border-2 border-dashed border-slate-200/80">
+                    <Search size={44} className="text-slate-300 mb-4" />
+                    <p className="text-slate-500 font-black uppercase text-xs tracking-widest font-mono-val">No catalog items matched search criteria.</p>
+                    <button onClick={clearFilters} className="mt-4 text-indigo-600 font-bold text-sm underline">Reset filters</button>
                 </div>
               ) : (
                 products.map((product: any) => (
-                  <a href={product.url} target="_blank" rel="noopener noreferrer" key={product._id} className="bg-white rounded-[2.5rem] shadow-sm border border-gray-100 overflow-hidden hover:shadow-[0_40px_80px_-15px_rgba(37,99,235,0.15)] transition-all duration-700 transform hover:-translate-y-4 group flex flex-col cursor-pointer h-full relative">
-                    <div className="relative h-80 overflow-hidden bg-gray-50">
+                  <a href={product.url} target="_blank" rel="noopener noreferrer" key={product._id} className="glass-panel glass-panel-hover rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col cursor-pointer h-full group">
+                    <div className="relative h-72 overflow-hidden bg-slate-100/60">
                       <img 
                         src={product.image || 'https://via.placeholder.com/300x400'} 
                         alt={product.name} 
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 ease-out"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
-                      <div className="absolute top-5 left-5 flex flex-col gap-2">
-                        <div className="bg-white/95 backdrop-blur-md text-primary text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tight shadow-sm flex items-center gap-1.5 border border-primary/10 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                          <Award size={12} /> {product.dealScore} INTEL
+                      <div className="absolute top-3 left-3 flex flex-col gap-1">
+                        <div className="bg-white/95 backdrop-blur-md text-indigo-600 text-[10px] font-black font-mono-val px-2.5 py-1 rounded-full uppercase tracking-tight shadow-sm flex items-center gap-1 border border-indigo-100">
+                          <Award size={12} className="text-indigo-600" /> {product.dealScore} SCORE
                         </div>
                       </div>
                       {product.discountPercent > 0 && (
-                        <div className="absolute top-5 right-5 bg-red-600 text-white text-[11px] font-black px-4 py-2 rounded-2xl shadow-2xl border-2 border-white/20 transform rotate-3 group-hover:rotate-0 transition-transform">
+                        <div className="absolute top-3 right-3 bg-gradient-to-r from-rose-500 to-pink-600 text-white text-[10px] font-black font-mono-val px-3 py-1.5 rounded-xl shadow-md glow-rose">
                           -{product.discountPercent}%
                         </div>
                       )}
-                      {product.lowestPrice && product.currentPrice <= product.lowestPrice && (
-                        <div className="absolute bottom-5 left-5 bg-green-600 text-white text-[9px] font-black px-4 py-1.5 rounded-xl shadow-lg uppercase tracking-widest border border-white/20">
-                          Record Low
-                        </div>
-                      )}
                     </div>
-                    <div className="p-8 flex flex-col flex-1">
-                      <div className="flex justify-between items-start mb-3">
-                        <p className="text-[11px] text-primary font-black uppercase tracking-[0.2em]">{product.brand}</p>
-                        <p className="text-[9px] text-gray-400 font-bold uppercase bg-gray-50 px-2.5 py-1 rounded-md">{product.category}</p>
+
+                    <div className="p-6 flex flex-col flex-1">
+                      <div className="flex justify-between items-start mb-1.5">
+                        <p className="text-[10px] text-indigo-600 font-black uppercase tracking-widest font-heading">{product.brand}</p>
+                        <span className="text-[9px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md font-mono-val">{product.category}</span>
                       </div>
-                      <h3 className="text-base font-black text-gray-900 line-clamp-2 h-12 mb-8 group-hover:text-primary transition-colors leading-tight tracking-tight">
+                      
+                      <h3 className="text-xs font-bold text-slate-900 line-clamp-2 h-9 mb-4 group-hover:text-indigo-600 transition-colors leading-relaxed font-sans">
                         {product.name}
                       </h3>
+
                       <div className="mt-auto">
-                        <div className="flex items-center gap-3 mb-8">
-                          <span className="text-3xl font-black text-gray-900 tracking-tighter">₹{product.currentPrice.toLocaleString()}</span>
+                        <div className="flex items-center gap-2 mb-4 font-mono-val">
+                          <span className="text-2xl font-black text-slate-900 tracking-tight">₹{product.currentPrice?.toLocaleString()}</span>
                           {product.mrp > product.currentPrice && (
-                            <span className="text-base text-gray-300 line-through font-bold opacity-60">₹{product.mrp.toLocaleString()}</span>
+                            <span className="text-[10px] text-slate-400 font-bold line-through">₹{product.mrp?.toLocaleString()}</span>
                           )}
                         </div>
                         
-                        <div className="flex items-center justify-center gap-3 w-full py-5 bg-gray-50 group-hover:bg-primary group-hover:text-white text-gray-900 text-[11px] font-black rounded-3xl uppercase transition-all shadow-sm group-hover:shadow-[0_20px_40px_-10px_rgba(37,99,235,0.4)] active:scale-95 group-hover:scale-[1.02]">
-                          Unlock Deal <ExternalLink size={16} />
+                        <div className="flex items-center justify-center gap-2 w-full py-3.5 bg-slate-900 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-violet-600 text-white text-[11px] font-black rounded-2xl uppercase transition-all duration-300 shadow-md font-mono-val">
+                          Unlock Deal <ExternalLink size={14} />
                         </div>
                       </div>
                     </div>
@@ -380,27 +358,13 @@ const Explorer = () => {
           )}
 
           {products.length > 0 && products.length < totalProducts && (
-            <div className="mt-24 flex flex-col items-center gap-6 pb-32">
-                <div className="flex items-center gap-4 w-full px-12">
-                    <div className="flex-1 h-px bg-gray-100"></div>
-                    <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.5em] animate-pulse">Sync available: {totalProducts - products.length} deals</p>
-                    <div className="flex-1 h-px bg-gray-100"></div>
-                </div>
+            <div className="mt-12 flex flex-col items-center gap-4 pb-12">
               <button 
                 onClick={loadMore}
                 disabled={loadingMore}
-                className="bg-primary text-white px-28 py-7 rounded-[2.5rem] font-black text-xl shadow-2xl shadow-blue-200 hover:shadow-primary/50 hover:scale-[1.05] active:scale-95 transition-all disabled:opacity-50 disabled:scale-100 border-[10px] border-white group"
+                className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white px-10 py-4 rounded-2xl font-black text-xs tracking-widest font-mono-val shadow-xl shadow-indigo-500/25 glow-primary transition-all disabled:opacity-50"
               >
-                {loadingMore ? (
-                    <div className="flex items-center gap-4">
-                        <div className="w-6 h-6 border-3 border-white/30 border-t-white rounded-full animate-spin"></div>
-                        SYNCING...
-                    </div>
-                ) : (
-                    <div className="flex items-center gap-4">
-                        LOAD MORE DEALS <ChevronRight size={28} className="group-hover:translate-x-3 transition-transform duration-500"/>
-                    </div>
-                )}
+                {loadingMore ? 'LOADING...' : 'LOAD MORE CATALOG ITEMS'}
               </button>
             </div>
           )}
