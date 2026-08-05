@@ -1,32 +1,41 @@
 const Product = require('../models/Product');
 const Alert = require('../models/Alert');
 
+const escapeRegex = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 exports.getProducts = async (req, res, next) => {
   try {
     const { 
       keyword, brand, category, gender, ageGroup, 
       minDiscount, maxDiscount, priceMin, priceMax, 
       dealScoreMin, dealScoreMax, lowestPriceOnly, hotDealsOnly, 
-      newTodayOnly, sortBy, page = 1, limit = 20 
+      newTodayOnly, sortBy, page = 1, limit = 20,
+      dropPercentageMin
     } = req.query;
     
-    // STALE CHECK: Hide products not seen in the last 48 hours (likely OOS/Removed)
-    const staleThreshold = new Date();
-    staleThreshold.setHours(staleThreshold.getHours() - 48);
+    let query = { availability: true };
 
-    let query = { 
-        availability: true,
-        lastUpdated: { $gte: staleThreshold }
-    };
+    if (req.query.showAll !== 'true' && newTodayOnly !== 'true') {
+        const staleThreshold = new Date();
+        staleThreshold.setHours(staleThreshold.getHours() - 48);
+        const countRecent = await Product.countDocuments({ availability: true, lastUpdated: { $gte: staleThreshold } });
+        // Only enforce 48h stale threshold if recent products actually exist
+        if (countRecent > 0) {
+            query.lastUpdated = { $gte: staleThreshold };
+        }
+    }
 
     if (req.query.showAll === 'true') {
         delete query.availability;
         delete query.lastUpdated;
     }
 
-    if (keyword) query.name = { $regex: keyword, $options: 'i' };
+    if (keyword) query.name = { $regex: escapeRegex(keyword.trim()), $options: 'i' };
     
-    if (brand) query.brand = { $in: brand.split(',').map(b => new RegExp(`^${b.trim()}$`, 'i')) };
+    if (brand) {
+      const brandList = brand.split(',').map(b => new RegExp(`^${escapeRegex(b.trim())}$`, 'i'));
+      query.brand = { $in: brandList };
+    }
     if (category) query.category = { $in: category.split(',') };
     if (gender) query.gender = { $in: gender.split(',') };
     if (ageGroup) query.ageGroup = { $in: ageGroup.split(',') };
@@ -37,7 +46,6 @@ exports.getProducts = async (req, res, next) => {
         today.setHours(0, 0, 0, 0);
         query.lastUpdated = { $gte: today };
     }
-
 
     if (minDiscount || maxDiscount) {
       query.discountPercent = {};
@@ -64,11 +72,16 @@ exports.getProducts = async (req, res, next) => {
       query.$expr = { $lte: ["$currentPrice", "$lowestPrice"] };
     }
 
+    if (dropPercentageMin) {
+      query.dropPercentage = { $gte: Number(dropPercentageMin) };
+    }
+
     let sortOption = { dealScore: -1 }; // Default sort by Deal Intelligence
     if (sortBy === 'price_asc') sortOption = { currentPrice: 1 };
     if (sortBy === 'price_desc') sortOption = { currentPrice: -1 };
     if (sortBy === 'discount_desc') sortOption = { discountPercent: -1 };
     if (sortBy === 'newest') sortOption = { lastUpdated: -1 };
+    if (sortBy === 'dropPercentage_desc') sortOption = { dropPercentage: -1 };
 
     const parsedPage = Math.max(1, parseInt(page, 10) || 1);
     const parsedLimit = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
@@ -97,43 +110,60 @@ exports.getDashboardAnalytics = async (req, res, next) => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // Filter analytics by availability and stale threshold
     const staleThreshold = new Date();
-    staleThreshold.setHours(staleThreshold.getHours() - 12);
+    staleThreshold.setHours(staleThreshold.getHours() - 48);
 
-    const baseQuery = { 
-        availability: true,
-        lastUpdated: { $gte: staleThreshold }
-    };
+    const countRecent = await Product.countDocuments({ availability: true, lastUpdated: { $gte: staleThreshold } });
+    const baseQuery = { availability: true };
+    if (countRecent > 0) {
+        baseQuery.lastUpdated = { $gte: staleThreshold };
+    }
 
     const totalProducts = await Product.countDocuments(baseQuery);
     const activeDeals = await Product.countDocuments({ ...baseQuery, dealScore: { $gte: 70 } });
     const alertsSent = await Alert.countDocuments();
     
-    // Time ranges
     const lastWeek = new Date();
     lastWeek.setDate(lastWeek.getDate() - 7);
 
-    // Top 10 Deals Today (by Deal Score)
-    const topDealsToday = await Product.find({ 
+    // Top 10 Deals Today (by Deal Score) - fallback to overall top deals if 0 today
+    let topDealsToday = await Product.find({ 
       ...baseQuery,
       lastUpdated: { $gte: today },
       dealScore: { $gt: 0 }
     }).sort({ dealScore: -1 }).limit(10);
 
+    if (topDealsToday.length === 0) {
+      topDealsToday = await Product.find({ 
+        ...baseQuery,
+        dealScore: { $gt: 0 }
+      }).sort({ dealScore: -1 }).limit(10);
+    }
+
     // Top 10 Deals This Week (by Deal Score)
-    const topDealsWeek = await Product.find({ 
+    let topDealsWeek = await Product.find({ 
       ...baseQuery,
       lastUpdated: { $gte: lastWeek },
       dealScore: { $gt: 0 }
     }).sort({ dealScore: -1 }).limit(10);
 
-    // Top 10 Lowest Ever (hit lowest price recently, ranked by score)
-    const topLowestEver = await Product.find({
+    if (topDealsWeek.length === 0) {
+      topDealsWeek = topDealsToday;
+    }
+
+    // Top 10 Lowest Ever (hit lowest price, ranked by score)
+    let topLowestEver = await Product.find({
       ...baseQuery,
       lastUpdated: { $gte: today },
       $expr: { $lte: ["$currentPrice", "$lowestPrice"] }
     }).sort({ dealScore: -1 }).limit(10);
+
+    if (topLowestEver.length === 0) {
+      topLowestEver = await Product.find({
+        ...baseQuery,
+        $expr: { $lte: ["$currentPrice", "$lowestPrice"] }
+      }).sort({ dealScore: -1 }).limit(10);
+    }
 
     // Brand Breakdown
     const brandStats = await Product.aggregate([
@@ -176,3 +206,4 @@ exports.getDashboardAnalytics = async (req, res, next) => {
     next(error);
   }
 };
+

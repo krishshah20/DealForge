@@ -7,11 +7,11 @@ async function testMiniCrawl() {
     try {
         await mongoose.connect(process.env.MONGO_URI);
         console.log('Connected to MongoDB');
-
+        
         const brands = ['H&M'];
         console.log('Starting mini crawl for H&M (1 page)...');
         
-        const data = await MyntraScraper.scrapeBrands(brands, 1);
+        const data = await MyntraScraper.scrapeProducts(brands, 1);
         console.log(`Found ${data.length} products.`);
         
         if (data.length > 0) {

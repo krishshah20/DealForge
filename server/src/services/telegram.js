@@ -193,6 +193,10 @@ let isBotLaunched = false;
 
 const launchBot = (delayMs = 5000) => {
   if (process.env.TELEGRAM_BOT_TOKEN && !isBotLaunched) {
+    if (process.env.TELEGRAM_BOT_TOKEN.includes('dummy') || process.env.TELEGRAM_BOT_TOKEN.includes('YOUR_TELEGRAM')) {
+      console.log('Telegram bot launch skipped (dummy token in .env).');
+      return;
+    }
     console.log(`Telegram bot launch scheduled with ${delayMs}ms delay...`);
     setTimeout(() => {
       if (isBotLaunched) return;
@@ -206,6 +210,8 @@ const launchBot = (delayMs = 5000) => {
         .catch(err => {
           if (err.response && err.response.error_code === 409) {
             console.warn('Telegram bot conflict (409). Another instance is likely polling. Skipping polling for this process.');
+          } else if (err.response && err.response.error_code === 401) {
+            console.warn('Telegram bot 401 Unauthorized. Please provide a valid TELEGRAM_BOT_TOKEN in .env.');
           } else {
             console.error('Telegram bot failed to launch', err);
           }
